@@ -1,6 +1,11 @@
 # python-google-sheets
+[![Tests](https://github.com/Timofey28/python-google-sheets/actions/workflows/tests.yml/badge.svg)](https://github.com/Timofey28/python-google-sheets/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/Timofey28/python-google-sheets?logo=github)](https://github.com/Timofey28/python-google-sheets/blob/master/LICENSE)
+[![PyPI Version](https://img.shields.io/pypi/v/python-google-sheets?logo=pypi)](https://pypi.org/project/python-google-sheets/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/python-google-sheets?logo=pypi)](https://pypistats.org/packages/python-google-sheets)
+[![Python Versions](https://img.shields.io/pypi/pyversions/python-google-sheets?logo=python)](https://pypi.org/project/python-google-sheets/)
 
-A lightweight and efficient Python wrapper for the Google Sheets API v4, leveraging `service account` credentials for seamless authentication.
+A lightweight, type-safe Python wrapper for **Google Sheets API v4**, focused on efficient batch operations and Pydantic-powered request models.
 
 ## Features
 
@@ -273,7 +278,7 @@ Code from this example returns one range from sheet with id `1601337967` and thr
 
 ```python
 values = GoogleSheets.get_spreadsheet_range_values(
-    spreadsheet_id=SPREADSHEET_ID,
+    spreadsheet_id,
     sheets=[1601337967, 'Summary'],
     ranges=[['A2:C100'], ['A1:E10', 'F1:F10', 'H1']],
     service=service
@@ -283,7 +288,7 @@ values = GoogleSheets.get_spreadsheet_range_values(
 Next two examples return the same data (assuming that sheet `Sheet1` exists and has id `0`). With `by_columns=True` the values are grouped by columns instead of rows.
 ```python
 values = GoogleSheets.get_spreadsheet_range_values(
-    SPREADSHEET_ID,
+    spreadsheet_id,
     sheets='Sheet1',
     ranges=['A1:E5'],
     by_columns=True,
@@ -292,7 +297,7 @@ values = GoogleSheets.get_spreadsheet_range_values(
 ```
 ```python
 values = GoogleSheets.get_spreadsheet_range_values(
-    SPREADSHEET_ID,
+    spreadsheet_id,
     sheets=0,
     ranges='A1:E5',
     by_columns=True,
@@ -441,7 +446,11 @@ rule2 = ConditionalFormatRule(
 req1 = ApiRequest.update_conditional_format_rule(sheet_id=0, index=0, rule=rule1)
 req2 = ApiRequest.update_conditional_format_rule(sheet_id=0, index=1, rule=rule2)
 
-GoogleSheets.update_spreadsheet(SPREADSHEET_ID, api_requests=[req1, req2], service=service)
+GoogleSheets.update_spreadsheet(
+    spreadsheet_id,
+    api_requests=[req1, req2],
+    service=service
+)
 ```
 
 ### Sheet-level operations
@@ -638,6 +647,7 @@ from google_sheets import get_spreadsheet_id_from_url
 spreadsheet_id = get_spreadsheet_id_from_url(
     "https://docs.google.com/spreadsheets/d/1abcDEFghiJKLmnoPQRstuVWXyz/edit?gid=0#gid=0"
 )
+# Expected output: "1abcDEFghiJKLmnoPQRstuVWXyz"
 ```
 
 ### `col_num_to_letter(col_num: int) -> str`
